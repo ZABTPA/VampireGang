@@ -1,0 +1,24 @@
+{
+  "name": "vamp-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src scripts tests",
+    "format": "prettier --write src scripts tests eslint.config.js",
+    "format:check": "prettier --check src scripts tests eslint.config.js",
+    "test": "node --test",
+    "smoke": "node tests/smoke.js",
+    "check": "wrangler deploy --dry-run",
+    "ci": "npm run lint && npm run format:check && npm test && npm run smoke && npm run check",
+    "deploy": "wrangler deploy --secrets-file .dev.vars",
+    "register": "node --env-file=.dev.vars scripts/register.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^16.5.0",
+    "miniflare": "^5.20261217.1",
+    "prettier": "^3.10.3",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vamp-bot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["* * * * *"] },
+  "durable_objects": {
+    "bindings": [{ "name": "SERVERS", "class_name": "VampServer" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VampServer"] }]
+}
